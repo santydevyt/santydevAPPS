@@ -1,3 +1,12 @@
+/*
+ * Lista del Mercado - lista de compras con dictado por voz offline.
+ * Copyright (C) 2026 Santydev
+ *
+ * Este programa es software libre: puedes redistribuirlo y/o modificarlo
+ * bajo los términos de la GNU General Public License v3.0 publicada por
+ * la Free Software Foundation. Se entrega SIN GARANTÍA alguna.
+ * Ver el archivo LICENSE en la raíz del repositorio.
+ */
 package com.santydev.listamercado;
 
 import android.Manifest;

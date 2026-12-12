@@ -22,4 +22,6 @@ Cada carpeta incluye su propio `README.md` con instrucciones de compilación e i
 
 ## Licencia
 
-MIT — ver [LICENSE](LICENSE). Los componentes de terceros conservan sus licencias (ver el `THIRD_PARTY_NOTICES.md` de cada app).
+**GNU General Public License v3.0** (GPL-3.0) — ver [LICENSE](LICENSE).
+
+Santydev Apps es software libre: puedes redistribuirlo y/o modificarlo bajo los términos de la GPLv3 publicada por la Free Software Foundation. Se entrega **sin garantía**. Cada app conserva los avisos de sus componentes de terceros (ver el `THIRD_PARTY_NOTICES.md` de cada una).

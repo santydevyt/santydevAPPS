@@ -83,5 +83,8 @@ La app no recopila ni envía datos. El audio se procesa en el propio teléfono y
 
 ## Licencia
 
-Código de la app: MIT (ver [LICENSE](LICENSE)).
+Código de la app: **GNU General Public License v3.0** (GPL-3.0) — ver [LICENSE](../LICENSE).
+
+Lista del Mercado es software libre: puedes redistribuirlo y/o modificarlo bajo los términos de la GPLv3 publicada por la Free Software Foundation. Se entrega **sin garantía**. Si distribuyes una versión modificada, debes publicar su código fuente bajo la misma licencia.
+
 Componentes de terceros: ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
