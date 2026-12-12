@@ -23,6 +23,12 @@ Tercera versión pública. Incluye reconocimiento de voz **offline** y correccio
 
 El APK está firmado con la clave del autor. Comprueba el SHA-256 publicado junto al archivo.
 
+## Código fuente y licencia
+
+Código fuente: https://github.com/santydevyt/santydevAPPS
+
+Este programa es software libre bajo **GPL-3.0**. Puedes redistribuirlo y/o modificarlo bajo los términos de la licencia; se entrega sin garantía.
+
 ## Instalación
 
 Descarga el APK desde este release, permite la instalación desde orígenes desconocidos e instala. Acepta el permiso de micrófono. El primer arranque copia el modelo de voz (~58 MB).
