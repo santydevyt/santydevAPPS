@@ -1,0 +1,27 @@
+# Salidas de compilación de las apps
+**/build/
+**/gen/
+**/dist/
+**/*.apk
+**/*.aab
+**/*.idsig
+**/ListaDelMercado.apk*
+
+# Firmas (nunca subir)
+**/*.jks
+**/*.keystore
+
+# Dependencias descargadas por los build.sh
+**/libs/*.aar
+**/libs/*.zip
+**/libs/jars/
+**/libs/jni/
+**/libs/model-tmp/
+**/assets/model/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

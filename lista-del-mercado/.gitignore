@@ -1,0 +1,28 @@
+# Build
+build/
+gen/
+
+# Release / firmas
+dist/
+*.apk
+*.aab
+*.idsig
+*.jks
+*.keystore
+
+# Dependencias descargadas por build.sh
+libs/*.aar
+libs/*.zip
+libs/jars/
+libs/jni/
+libs/model-tmp/
+
+# Modelo de voz (se descarga al compilar)
+assets/model/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

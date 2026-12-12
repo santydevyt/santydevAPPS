@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista del Mercado</title>
+    <style>
+      :root {
+        --bg: #f6f7f5;
+        --card: #ffffff;
+        --text: #1a1d1b;
+        --muted: #686d69;
+        --border: #e5e5e0;
+        --primary: #1e5631;
+        --primary-hover: #174426;
+        --danger: #c62828;
+        --danger-hover: #b71c1c;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-bottom: 92px;
+      }
+
+      button,
+      input {
+        font-family: inherit;
+      }
+
+      header {
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 0 16px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+      }
+
+      .brand-icon {
+        margin-right: 10px;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--primary);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      header h1 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--text);
+      }
+
+      main {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 24px 16px 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      @media (min-width: 960px) {
+        main {
+          padding: 32px 24px 0;
+          grid-template-columns: 360px 1fr;
+          gap: 28px;
+        }
+
+        .sidebar {
+          position: sticky;
+          top: 24px;
+        }
+      }
+
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sidebar > * + * {
+        margin-top: 16px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      }
+
+      .status-text {
+        font-size: 0.9rem;
+        line-height: 1.4;
+        color: var(--muted);
+        min-height: 20px;
+      }
+
+      .status-text.listening {
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      .status-text.error {
+        color: var(--danger);
+        font-weight: 600;
+      }
+
+      .switch-row {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #f1f1ed;
+      }
+
+      .switch-btn {
+        width: 100%;
+        min-height: 44px;
+        background: none;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: left;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #363a37;
+        cursor: pointer;
+        border-radius: 8px;
+        padding: 4px;
+      }
+
+      .switch-track {
+        position: relative;
+        width: 44px;
+        height: 24px;
+        border-radius: 999px;
+        background: #d1d1cc;
+        flex-shrink: 0;
+        transition: background 0.15s;
+      }
+
+      .switch-btn[aria-checked="true"] .switch-track {
+        background: var(--primary);
+      }
+
+      .switch-thumb {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 16px;
+        height: 16px;
+        border-radius: 999px;
+        background: #fff;
+        transition: transform 0.15s;
+      }
+
+      .switch-btn[aria-checked="true"] .switch-thumb {
+        transform: translateX(20px);
+      }
+
+      .actions-card {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .actions-card > * + * {
+        margin-top: 10px;
+      }
+
+      .btn-secondary {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        border: none;
+        background: #f0f1ee;
+        color: var(--text);
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+
+      .btn-secondary:hover {
+        background: #e5e7e2;
+      }
+
+      .btn-clear {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--danger);
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+
+      .btn-clear:hover {
+        background: #fef2f2;
+        border-color: rgba(198, 40, 40, 0.35);
+      }
+
+      .action-notice {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .undo-banner {
+        background: #1a1d1b;
+        color: #fff;
+        border-radius: 12px;
+        padding: 12px 16px;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.875rem;
+      }
+
+      .undo-btn {
+        min-height: 36px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: none;
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .list-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        overflow: hidden;
+      }
+
+      .list-header {
+        padding: 14px 18px;
+        border-bottom: 1px solid #f1f1ed;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .counts {
+        font-size: 0.875rem;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .counts strong {
+        color: var(--text);
+      }
+
+      .counts .sep {
+        margin: 0 6px;
+        color: #cfcfca;
+      }
+
+      .tabs {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        background: #f1f1ee;
+        border-radius: 12px;
+      }
+
+      .tab-btn {
+        min-height: 36px;
+        padding: 6px 12px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .tab-btn.active {
+        background: #fff;
+        color: var(--text);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      }
+
+      ul.shopping-list {
+        list-style: none;
+      }
+
+      li.list-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 4px 12px;
+        min-height: 58px;
+        border-bottom: 1px solid #f1f1ed;
+      }
+
+      li.list-item:last-child {
+        border-bottom: none;
+      }
+
+      li.list-item.bought {
+        background: #fafaf8;
+      }
+
+      .item-label {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        padding: 8px 0;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .checkbox-wrap {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .checkbox-wrap input {
+        width: 22px;
+        height: 22px;
+        accent-color: var(--primary);
+        cursor: pointer;
+      }
+
+      .item-name {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text);
+        word-break: break-word;
+        margin-left: 10px;
+      }
+
+      li.list-item.bought .item-name {
+        text-decoration: line-through;
+        color: #9a9f9b;
+        font-weight: 400;
+      }
+
+      .item-actions {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .icon-btn {
+        min-width: 44px;
+        min-height: 44px;
+        border: none;
+        background: transparent;
+        color: #8c918d;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .icon-btn:hover {
+        background: #f2f3f0;
+        color: var(--text);
+      }
+
+      .icon-btn.delete:hover {
+        background: #fef2f2;
+        color: var(--danger);
+      }
+
+      .edit-form {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding: 6px 0;
+      }
+
+      .edit-form > * + * {
+        margin-left: 8px;
+      }
+
+      .edit-input {
+        flex: 1;
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px 12px;
+        border: 1px solid #c7cac4;
+        border-radius: 10px;
+        font-size: 1rem;
+      }
+
+      .edit-save {
+        min-width: 44px;
+        min-height: 44px;
+        border: none;
+        border-radius: 10px;
+        background: var(--primary);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .empty-state {
+        padding: 48px 24px;
+        text-align: center;
+      }
+
+      .empty-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #3a3e3b;
+      }
+
+      .empty-sub {
+        margin-top: 6px;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      .sample-btn {
+        margin-top: 16px;
+        min-height: 44px;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--primary);
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .sample-btn:hover {
+        background: #f4f6f3;
+      }
+
+      .bottom-dock {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
+        border-top: 1px solid var(--border);
+        padding: 10px 16px;
+      }
+
+      .bottom-dock-inner {
+        max-width: 576px;
+        margin: 0 auto;
+      }
+
+      .mic-btn {
+        width: 100%;
+        height: 48px;
+        border: none;
+        border-radius: 12px;
+        background: var(--primary);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+
+      .mic-btn:hover:not(:disabled) {
+        background: var(--primary-hover);
+      }
+
+      .mic-btn.recording {
+        background: var(--danger);
+      }
+
+      .mic-btn.recording:hover {
+        background: var(--danger-hover);
+      }
+
+      .mic-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 11-1 9" />
+            <path d="m19 11-4-7" />
+            <path d="M2 11h20" />
+            <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" />
+            <path d="M4.5 15.5h15" />
+            <path d="m5 11 4-7" />
+            <path d="m9 11 1 9" />
+          </svg>
+        </div>
+        <h1>Lista del Mercado</h1>
+      </div>
+    </header>
+
+    <main>
+      <div class="sidebar">
+        <section class="card" aria-label="Estado y opciones de dictado">
+          <div id="statusText" class="status-text" role="status" aria-live="polite">
+            Ej: "Arroz, pasta, caraotas y queso"
+          </div>
+          <div class="switch-row">
+            <button id="splitWordSwitch" type="button" role="switch" aria-checked="true" class="switch-btn">
+              <span>Cada palabra como un vívere al dictar</span>
+              <span class="switch-track" aria-hidden="true">
+                <span class="switch-thumb"></span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section class="card actions-card" aria-label="Copiar y limpiar lista">
+          <button id="copyBtn" type="button" class="btn-secondary">
+            Copiar lista
+          </button>
+          <button id="clearBoughtBtn" type="button" class="btn-clear hidden">
+            Limpiar comprados
+          </button>
+          <p id="actionNotice" class="action-notice hidden" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <div>
+        <div id="undoBanner" class="undo-banner hidden" role="status" aria-live="polite">
+          <span id="undoText"></span>
+          <button id="undoBtn" type="button" class="undo-btn">Deshacer</button>
+        </div>
+
+        <section class="list-card" aria-label="Lista de compras">
+          <div class="list-header">
+            <div id="countsText" class="counts"></div>
+            <div class="tabs" role="tablist" aria-label="Filtrar productos">
+              <button type="button" role="tab" class="tab-btn active" data-filter="all">Todos</button>
+              <button type="button" role="tab" class="tab-btn" data-filter="pending">Pendientes</button>
+              <button type="button" role="tab" class="tab-btn" data-filter="bought">Comprados</button>
+            </div>
+          </div>
+
+          <ul id="shoppingList" class="shopping-list"></ul>
+
+          <div id="emptyState" class="empty-state hidden">
+            <p class="empty-title">Tu lista está vacía. ¡Dicta lo que falta en casa!</p>
+            <p class="empty-sub">Toca el botón de abajo y dicta los productos que necesites.</p>
+            <button id="loadSampleBtn" type="button" class="sample-btn">Cargar ejemplo rápido</button>
+          </div>
+
+          <div id="emptyFilterState" class="empty-state hidden">
+            <p id="emptyFilterText" class="empty-sub"></p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="bottom-dock">
+      <div class="bottom-dock-inner">
+        <button id="micBtn" type="button" class="mic-btn" aria-pressed="false">
+          <span id="micLabel">Tocar para dictar víveres</span>
+        </button>
+      </div>
+    </div>
+
+    <script src="speech-shim.js"></script>
+    <script>
+      const STORAGE_KEY = 'viveres_lista';
+      const SPLIT_WORD_KEY = 'viveres_separar_palabras';
+      const LEADING_CMD = /^(?:agrega|añade|anota|necesito|falta|faltan|comprar|pon|pone)\s+/i;
+      const CONNECTORS = new Set(['y', 'e', 'o', 'u']);
+
+      let items = loadItems();
+      let splitByWord = loadSplitByWord();
+      let currentFilter = 'all';
+      let editingId = null;
+      let recentlyCleared = null;
+      let undoTimer = null;
+      let noticeTimer = null;
+      let isListening = false;
+      let recognition = null;
+
+      const statusText = document.getElementById('statusText');
+      const splitWordSwitch = document.getElementById('splitWordSwitch');
+      const copyBtn = document.getElementById('copyBtn');
+      const clearBoughtBtn = document.getElementById('clearBoughtBtn');
+      const actionNotice = document.getElementById('actionNotice');
+      const undoBanner = document.getElementById('undoBanner');
+      const undoText = document.getElementById('undoText');
+      const undoBtn = document.getElementById('undoBtn');
+      const countsText = document.getElementById('countsText');
+      const shoppingList = document.getElementById('shoppingList');
+      const emptyState = document.getElementById('emptyState');
+      const emptyFilterState = document.getElementById('emptyFilterState');
+      const emptyFilterText = document.getElementById('emptyFilterText');
+      const loadSampleBtn = document.getElementById('loadSampleBtn');
+      const micBtn = document.getElementById('micBtn');
+      const micLabel = document.getElementById('micLabel');
+      const tabButtons = document.querySelectorAll('.tab-btn');
+
+      function loadItems() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed
+            .filter((x) => x && typeof x.name === 'string' && x.name.trim().length > 0)
+            .map((x, idx) => ({
+              id: String(x.id != null ? x.id : Date.now() + '-' + idx),
+              name: x.name.trim(),
+              bought: Boolean(x.bought),
+              createdAt: typeof x.createdAt === 'number' ? x.createdAt : Date.now() - idx,
+            }));
+        } catch {
+          return [];
+        }
+      }
+
+      function loadSplitByWord() {
+        try {
+          return localStorage.getItem(SPLIT_WORD_KEY) !== 'false';
+        } catch {
+          return true;
+        }
+      }
+
+      function saveItems() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch {}
+      }
+
+      function formatName(name) {
+        const t = name.trim();
+        return t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
+      }
+
+      function parsePhrases(raw) {
+        return raw
+          .trim()
+          .split(/,|\.|;|\n|\s+y\s+|\s+e\s+/i)
+          .map((s) => s.trim().replace(LEADING_CMD, '').trim())
+          .filter(Boolean);
+      }
+
+      function parseWords(raw) {
+        const cleaned = raw
+          .trim()
+          .replace(LEADING_CMD, '')
+          .replace(/[.,;:!?¿¡"'()]+/g, ' ')
+          .trim();
+        if (!cleaned) return [];
+        return cleaned
+          .split(/\s+/)
+          .map((w) => w.trim())
+          .filter((w) => w.length > 0 && !CONNECTORS.has(w.toLowerCase()));
+      }
+
+      function appendNames(names) {
+        if (!names.length) return;
+        const now = Date.now();
+        const added = names.map((name, i) => ({
+          id: `${now}-${Math.random().toString(36).slice(2, 8)}-${i}`,
+          name,
+          bought: false,
+          createdAt: now + i,
+        }));
+        items = [...added, ...items];
+        saveItems();
+        render();
+      }
+
+      function setStatus(message, mode) {
+        statusText.textContent = message;
+        statusText.className = 'status-text' + (mode ? ' ' + mode : '');
+      }
+
+      function buildPlainList() {
+        const pending = items.filter((i) => !i.bought);
+        const bought = items.filter((i) => i.bought);
+        const lines = ['Lista del Mercado'];
+        if (pending.length) {
+          lines.push('\nPendientes:');
+          pending.forEach((i) => lines.push('- ' + formatName(i.name)));
+        }
+        if (bought.length) {
+          lines.push('\nComprados:');
+          bought.forEach((i) => lines.push('[x] ' + formatName(i.name)));
+        }
+        return lines.join('\n');
+      }
+
+      function showNotice(msg) {
+        actionNotice.textContent = msg;
+        actionNotice.classList.remove('hidden');
+        clearTimeout(noticeTimer);
+        noticeTimer = setTimeout(() => actionNotice.classList.add('hidden'), 2500);
+      }
+
+      function render() {
+        splitWordSwitch.setAttribute('aria-checked', String(splitByWord));
+
+        const pendingCount = items.filter((i) => !i.bought).length;
+        const boughtCount = items.length - pendingCount;
+
+        countsText.innerHTML = '';
+        const strong = document.createElement('strong');
+        strong.textContent = `Pendientes: ${pendingCount}`;
+        countsText.appendChild(strong);
+        countsText.insertAdjacentHTML(
+          'beforeend',
+          `<span class="sep">·</span>Comprados: ${boughtCount}<span class="sep">·</span>Total: ${items.length}`
+        );
+
+        if (boughtCount > 0) {
+          clearBoughtBtn.textContent = `Limpiar comprados (${boughtCount})`;
+          clearBoughtBtn.classList.remove('hidden');
+        } else {
+          clearBoughtBtn.classList.add('hidden');
+        }
+
+        tabButtons.forEach((btn) => {
+          const active = btn.dataset.filter === currentFilter;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+
+        const sorted = [...items].sort((a, b) => {
+          if (a.bought !== b.bought) return Number(a.bought) - Number(b.bought);
+          return b.createdAt - a.createdAt;
+        });
+
+        const visible = sorted.filter((i) => {
+          if (currentFilter === 'pending') return !i.bought;
+          if (currentFilter === 'bought') return i.bought;
+          return true;
+        });
+
+        shoppingList.innerHTML = '';
+        emptyState.classList.add('hidden');
+        emptyFilterState.classList.add('hidden');
+
+        if (items.length === 0) {
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        if (visible.length === 0) {
+          emptyFilterText.textContent =
+            currentFilter === 'pending'
+              ? 'No tienes productos pendientes por comprar.'
+              : 'Aún no has marcado productos como comprados.';
+          emptyFilterState.classList.remove('hidden');
+          return;
+        }
+
+        visible.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'list-item' + (item.bought ? ' bought' : '');
+
+          if (editingId === item.id) {
+            const form = document.createElement('form');
+            form.className = 'edit-form';
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'edit-input';
+            input.value = item.name;
+            const saveBtn = document.createElement('button');
+            saveBtn.type = 'submit';
+            saveBtn.className = 'edit-save';
+            saveBtn.textContent = 'OK';
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'icon-btn';
+            cancelBtn.textContent = '✕';
+            cancelBtn.addEventListener('click', () => {
+              editingId = null;
+              render();
+            });
+            form.addEventListener('submit', (e) => {
+              e.preventDefault();
+              const next = input.value.trim();
+              if (next) {
+                items = items.map((x) => (x.id === item.id ? { ...x, name: next } : x));
+                saveItems();
+              }
+              editingId = null;
+              render();
+            });
+            form.append(input, saveBtn, cancelBtn);
+            li.appendChild(form);
+            shoppingList.appendChild(li);
+            setTimeout(() => input.focus(), 0);
+            return;
+          }
+
+          const label = document.createElement('label');
+          label.className = 'item-label';
+          const wrap = document.createElement('span');
+          wrap.className = 'checkbox-wrap';
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = item.bought;
+          checkbox.addEventListener('change', () => {
+            items = items.map((x) => (x.id === item.id ? { ...x, bought: !x.bought } : x));
+            saveItems();
+            render();
+          });
+          wrap.appendChild(checkbox);
+
+          const span = document.createElement('span');
+          span.className = 'item-name';
+          span.textContent = formatName(item.name);
+          label.append(wrap, span);
+
+          const actions = document.createElement('div');
+          actions.className = 'item-actions';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'icon-btn';
+          editBtn.title = 'Editar';
+          editBtn.textContent = '✎';
+          editBtn.addEventListener('click', () => {
+            editingId = item.id;
+            render();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'icon-btn delete';
+          delBtn.title = 'Eliminar';
+          delBtn.textContent = '✕';
+          delBtn.addEventListener('click', () => {
+            items = items.filter((x) => x.id !== item.id);
+            saveItems();
+            render();
+          });
+
+          actions.append(editBtn, delBtn);
+          li.append(label, actions);
+          shoppingList.appendChild(li);
+        });
+      }
+
+      splitWordSwitch.addEventListener('click', () => {
+        splitByWord = !splitByWord;
+        try {
+          localStorage.setItem(SPLIT_WORD_KEY, String(splitByWord));
+        } catch {}
+        render();
+      });
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      clearBoughtBtn.addEventListener('click', () => {
+        const bought = items.filter((i) => i.bought);
+        if (!bought.length) return;
+        recentlyCleared = bought;
+        items = items.filter((i) => !i.bought);
+        saveItems();
+        undoText.textContent = `Se eliminaron ${bought.length} ${bought.length === 1 ? 'producto comprado' : 'productos comprados'}.`;
+        undoBanner.classList.remove('hidden');
+        clearTimeout(undoTimer);
+        undoTimer = setTimeout(() => {
+          recentlyCleared = null;
+          undoBanner.classList.add('hidden');
+        }, 6000);
+        render();
+      });
+
+      undoBtn.addEventListener('click', () => {
+        if (!recentlyCleared) return;
+        items = [...items, ...recentlyCleared];
+        recentlyCleared = null;
+        clearTimeout(undoTimer);
+        undoBanner.classList.add('hidden');
+        saveItems();
+        render();
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        if (!items.length) {
+          setStatus('No hay productos en la lista para copiar.', 'error');
+          return;
+        }
+        const text = buildPlainList();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showNotice('Lista copiada al portapapeles.');
+        } catch {
+          showNotice('No se pudo copiar automáticamente en este navegador.');
+        }
+      });
+
+      loadSampleBtn.addEventListener('click', () => {
+        appendNames(['Arroz', 'pasta', 'caraotas', 'queso blanco']);
+      });
+
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (SpeechRecognition) {
+        micBtn.addEventListener('click', () => {
+          if (isListening && recognition) {
+            try {
+              recognition.stop();
+            } catch {
+              isListening = false;
+            }
+            return;
+          }
+
+          try {
+            recognition = new SpeechRecognition();
+            recognition.lang = 'es-VE';
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+              isListening = true;
+              micBtn.classList.add('recording');
+              micBtn.setAttribute('aria-pressed', 'true');
+              micLabel.textContent = 'Escuchando... Tocar para detener';
+              setStatus('Di los productos separados por pausas o "y"', 'listening');
+            };
+
+            recognition.onresult = (event) => {
+              let interim = '';
+              let finalChunk = '';
+              for (let i = event.resultIndex; i < event.results.length; i++) {
+                const res = event.results[i];
+                const txt = res[0] ? res[0].transcript : '';
+                if (res.isFinal) finalChunk += txt + ' ';
+                else interim += txt;
+              }
+              if (interim.trim()) {
+                micLabel.textContent = `Escuchando: "${interim.trim()}"`;
+                setStatus(`Escuchando: "${interim.trim()}"`, 'listening');
+              }
+              const cleanFinal = finalChunk.trim();
+              if (cleanFinal) {
+                setStatus(`Escuchado: "${cleanFinal}"`, '');
+                appendNames(splitByWord ? parseWords(cleanFinal) : parsePhrases(cleanFinal));
+              }
+            };
+
+            recognition.onerror = (event) => {
+              isListening = false;
+              micBtn.classList.remove('recording');
+              micBtn.setAttribute('aria-pressed', 'false');
+              micLabel.textContent = 'Tocar para dictar víveres';
+              setStatus('Error de micrófono (' + event.error + '). Verifica los permisos.', 'error');
+            };
+
+            recognition.onend = () => {
+              isListening = false;
+              micBtn.classList.remove('recording');
+              micBtn.setAttribute('aria-pressed', 'false');
+              micLabel.textContent = 'Tocar para dictar víveres';
+              recognition = null;
+            };
+
+            recognition.start();
+          } catch {
+            setStatus('No se pudo iniciar el micrófono. Intenta nuevamente.', 'error');
+          }
+        });
+      } else {
+        micBtn.disabled = true;
+        micLabel.textContent = 'Voz no disponible en este navegador';
+        setStatus('Usa Google Chrome en Android o Safari en iPhone.', 'error');
+      }
+
+      render();
+    </script>
+  </body>
+</html>
